@@ -4,7 +4,7 @@ layout: private-space
 url: private-space/
 params:
   private_space: true
-  private_bundle_revision: 75c60cbc8d006ca95f44a973ca5bd2c18e31d77b3917da79d80064dbaa8cae40
+  private_bundle_revision: 9d923ecb81105069e1a57c7476f2569a96758c413687dea238882b9b462c931d
 build:
   list: never
   render: always
