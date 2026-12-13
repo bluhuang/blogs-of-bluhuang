@@ -1,4 +1,32 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI on BluHuang's Blog</title><link>https://bluhuang.github.io/blogs-of-bluhuang/categories/ai/</link><description>Recent content in AI on BluHuang's Blog</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sat, 28 Nov 2026 17:34:33 +0800</lastBuildDate><atom:link href="https://bluhuang.github.io/blogs-of-bluhuang/categories/ai/index.xml" rel="self" type="application/rss+xml"/><item><title>Gamma Correction and De-gamma</title><link>https://bluhuang.github.io/blogs-of-bluhuang/ai/5-cv/3-gamma-correction-and--de-gamma/</link><pubDate>Sat, 28 Nov 2026 17:34:33 +0800</pubDate><guid>https://bluhuang.github.io/blogs-of-bluhuang/ai/5-cv/3-gamma-correction-and--de-gamma/</guid><description>&lt;h1 id="1-gamma-与-degamma"&gt;1 Gamma 与 DeGamma&lt;/h1&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI on BluHuang's Blog</title><link>https://bluhuang.github.io/blogs-of-bluhuang/categories/ai/</link><description>Recent content in AI on BluHuang's Blog</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 13 Dec 2026 13:31:32 +0800</lastBuildDate><atom:link href="https://bluhuang.github.io/blogs-of-bluhuang/categories/ai/index.xml" rel="self" type="application/rss+xml"/><item><title>aibnr模型结构优化：从v10到v12到v15</title><link>https://bluhuang.github.io/blogs-of-bluhuang/ai/8-practice/model/1-aibnr%E6%A8%A1%E5%9E%8B%E7%BB%93%E6%9E%84%E4%BC%98%E5%8C%96%E4%BB%8Ev10%E5%88%B0v12%E5%88%B0v15/</link><pubDate>Sun, 13 Dec 2026 13:31:32 +0800</pubDate><guid>https://bluhuang.github.io/blogs-of-bluhuang/ai/8-practice/model/1-aibnr%E6%A8%A1%E5%9E%8B%E7%BB%93%E6%9E%84%E4%BC%98%E5%8C%96%E4%BB%8Ev10%E5%88%B0v12%E5%88%B0v15/</guid><description>&lt;h2 id="1-优化动机与目标"&gt;1. 优化动机与目标&lt;/h2&gt;
+
+&lt;h3 id="优化动机"&gt;优化动机&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;V12 相比早期 V8，整体噪声形态、色噪已有改善，但整体清晰度与细节恢复仍有不足。&lt;/li&gt;
+&lt;li&gt;V14 通过扩大模型容量、优化网络结构，明显提升了清晰度，但部分场景噪声观感退化，且计算量过大，无法直接交付。&lt;/li&gt;
+&lt;li&gt;V12 当前计算量超出预期：原定 V12-4M 算力为 V8-4K 的两倍，当前理论卷积计算量约为 3.06 倍。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id="优化目标"&gt;优化目标&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;梳理全在线 SNR 与 V12 的网络结构、特征处理及融合机制，明确两者的结构差异。&lt;/li&gt;
+&lt;li&gt;分析各模型、各模块的计算量及其分布，识别 V12 的主要算力开销。&lt;/li&gt;
+&lt;li&gt;在 V12 基础上设计 V15，重新分配模型算力，并借鉴 V14 中有价值的结构设计。&lt;/li&gt;
+&lt;li&gt;V15 目标：
+&lt;ul&gt;
+&lt;li&gt;算力：4M 分辨率下接近 V8-4K 的两倍。&lt;/li&gt;
+&lt;li&gt;画质：保留 V12 已有的噪声优势，重点提升整体清晰度与纹理恢复能力。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id="2-全在线snr结构梳理"&gt;2. 全在线SNR结构梳理&lt;/h2&gt;
+
+&lt;h2 id="3-v12结构梳理"&gt;3. V12结构梳理&lt;/h2&gt;
+
+&lt;h2 id="4-计算量分析"&gt;4. 计算量分析&lt;/h2&gt;
+
+&lt;h2 id="5-v15模型结构设计"&gt;5. V15模型结构设计&lt;/h2&gt;</description></item><item><title>Gamma Correction and De-gamma</title><link>https://bluhuang.github.io/blogs-of-bluhuang/ai/5-cv/3-gamma-correction-and--de-gamma/</link><pubDate>Sat, 28 Nov 2026 17:34:33 +0800</pubDate><guid>https://bluhuang.github.io/blogs-of-bluhuang/ai/5-cv/3-gamma-correction-and--de-gamma/</guid><description>&lt;h1 id="1-gamma-与-degamma"&gt;1 Gamma 与 DeGamma&lt;/h1&gt;
 
 &lt;h2 id="11-什么是-gamma"&gt;1.1 什么是 Gamma&lt;/h2&gt;
 &lt;p&gt;先观察同一张图像经过不同 Gamma 参数处理后的结果：&lt;/p&gt;

@@ -414,6 +414,22 @@
             "url": "/AI/1-一种提升纹理清晰度的数据构造方案/"
           }
         ]
+      },
+      {
+        "title": "8 Practice",
+        "url": "/AI/",
+        "children": [
+          {
+            "title": "Model",
+            "url": "/AI/",
+            "children": [
+              {
+                "title": "1 aibnr模型结构优化：从v10到v12到v15",
+                "url": "/AI/1-aibnr模型结构优化从v10到v12到v15/"
+              }
+            ]
+          }
+        ]
       }
     ]
   },
